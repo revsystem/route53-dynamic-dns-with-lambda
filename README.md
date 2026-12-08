@@ -39,14 +39,22 @@ https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html
 
 > `cdk bootstrap`
 
+The CDK CLI must be able to read the cloud assembly produced by the installed `aws-cdk-lib`. With `aws-cdk-lib` 2.278.0 or later this requires CDK CLI **2.1149.0 or later**; older CLIs (for example 2.1028.0) fail before deploying. If you pin the CLI with a tool such as mise, raise the pin to 2.1149.0 or later, or run the CLI through `npx`:
+
+> `npx aws-cdk@latest --version`
+
 If you get an error about CDK CLI not being up to date run the following:
 > `sudo npm install -g aws-cdk`
 
 > Then retry `cdk bootstrap`
 
-Deploy the stack
+Review and deploy the stack
 
-> `cdk deploy`
+> `npx aws-cdk@latest diff`
+
+> `npx aws-cdk@latest deploy`
+
+After deploying, POST `{"execution_mode":"get"}` to the function URL to confirm the function runs (see [invocation.md](invocation.md)). It should answer with HTTP 200 and your public IP address in `return_message`.
 
 ## Configuration
 
